@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:state_management/data/models/province_response.dart';
 
@@ -7,6 +9,8 @@ class ProvinceRepository {
   Future<List<ProvinceResponse>> getProvinces() async {
     try {
       final response = await _dio.get('/provinces');
+
+      log('Province response: $response');
 
       if (response.statusCode == 200) {
         final responseData = response.data;
@@ -22,14 +26,14 @@ class ProvinceRepository {
 
           final provinceList = dataList.whereType<ProvinceResponse>().toList();
 
-          if (provinceList.isEmpty) {
+          if(provinceList.isEmpty){
             throw Exception('Failed: Province is Empty');
           }
 
           return provinceList;
-        } 
-      } 
-      
+        }
+      }
+
       throw Exception('Failed: Province is Empty');
     } catch (e) {
       throw Exception('Failed: $e');
