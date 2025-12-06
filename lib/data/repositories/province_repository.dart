@@ -27,12 +27,10 @@ class ProvinceRepository {
           }
 
           return provinceList;
-        } else {
-          throw Exception('Failed: Response data is not a List');
-        }
-      } else {
-        throw Exception('Failed: Status code ${response.statusCode}');
-      }
+        } 
+      } 
+      
+      throw Exception('Failed: Province is Empty');
     } catch (e) {
       throw Exception('Failed: $e');
     }
