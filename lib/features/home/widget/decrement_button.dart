@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:state_management/features/home/bloc/home_bloc.dart';
-import 'package:state_management/features/home/bloc/home_event.dart';
+import 'package:get/get.dart';
+import 'package:state_management/features/home/controllers/home_controller.dart';
 
 class DecrementButton extends StatelessWidget {
   const DecrementButton({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<HomeController>();
+
     return FilledButton.tonal(
-      onPressed: () => context.read<HomeBloc>().add(DecrementEvent()),
+      onPressed: controller.decrement,
       child: Text('Decrement'),
     );
   }

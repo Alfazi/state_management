@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:state_management/features/home/bloc/home_bloc.dart';
-import 'package:state_management/features/home/bloc/home_state.dart';
+import 'package:get/get.dart';
+import 'package:state_management/features/home/controllers/home_controller.dart';
 import 'package:state_management/features/home/widget/decrement_button.dart';
 import 'package:state_management/features/home/widget/increment_button.dart';
 
@@ -10,6 +9,8 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(HomeController());
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -20,19 +21,17 @@ class MyHomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text('You have pushed the button this many times:'),
-            BlocBuilder<HomeBloc, HomeState>(
-              builder: (context, state) {
-                return Text(
-                  '${state.counter}',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                );
-              },
+            Obx(
+              () => Text(
+                '${controller.counter.value}',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
             DecrementButton(),
             IncrementButton(),
             ElevatedButton(
               onPressed: () {
-                Navigator.of(context).pushNamed('/province');
+                Get.toNamed('/province');
               },
               child: Text('Go To Province'),
             ),
