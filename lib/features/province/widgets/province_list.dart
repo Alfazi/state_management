@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:state_management/features/province/provider/province_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:state_management/features/province/providers/province_provider.dart';
 import 'package:state_management/features/province/widgets/province_item.dart';
 
-class ProvinceList extends StatelessWidget {
+class ProvinceList extends ConsumerWidget {
   const ProvinceList({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final controller = context.watch<ProvinceController>();
-
-    final provinceList = controller.provinceList;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provinceState = ref.watch(provinceProvider);
+    final provinceList = provinceState.provinceList;
 
     if (provinceList.isEmpty) {
       return Center(
@@ -24,7 +23,7 @@ class ProvinceList extends StatelessWidget {
     return Column(
       children: [
         FilledButton(
-          onPressed: controller.getProvince,
+          onPressed: () => ref.read(provinceProvider.notifier).getProvinces(),
           child: Text('Refresh Data'),
         ),
         Expanded(

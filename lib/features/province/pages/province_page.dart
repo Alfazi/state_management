@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:state_management/features/province/provider/province_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:state_management/features/province/providers/province_provider.dart';
 import 'package:state_management/features/province/widgets/province_list.dart';
 import 'package:state_management/features/province/widgets/province_loader.dart';
 
-class ProvincePage extends StatelessWidget {
+class ProvincePage extends ConsumerWidget {
   const ProvincePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final controller = context.watch<ProvinceController>();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provinceState = ref.watch(provinceProvider);
 
-    if(controller.errorMessage != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+    ref.listen<ProvinceState>(provinceProvider, (previous, next) {
+      if (next.errorMessage != null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(controller.errorMessage!),
+            content: Text(next.errorMessage!),
             backgroundColor: Colors.red,
           ),
         );
-        controller.clearErrorMessage(); // Clear the error after showing SnackBar
-      });
-    }
+        ref.read(provinceProvider.notifier).clearErrorMessage();
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(title: Text('Indonesia Province')),
-      body: controller.isLoading
+      body: provinceState.isLoading
           ? Center(child: ProvinceLoader())
           : ProvinceList(),
     );
