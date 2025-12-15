@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:state_management/features/home/providers/home_provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:state_management/features/home/bloc/home_bloc.dart';
+import 'package:state_management/features/home/bloc/home_event.dart';
 
-class IncrementButton extends ConsumerWidget {
+class IncrementButton extends StatelessWidget {
   const IncrementButton({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () => ref.read(homeProvider.notifier).increment(),
+      onPressed: () => context.read<HomeBloc>().add(IncrementEvent()),
       child: Text('Increment'),
     );
   }

@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:state_management/features/province/providers/province_provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:state_management/data/models/province_response.dart';
+import 'package:state_management/features/province/bloc/province_bloc.dart';
+import 'package:state_management/features/province/bloc/province_event.dart';
 import 'package:state_management/features/province/widgets/province_item.dart';
 
-class ProvinceList extends ConsumerWidget {
-  const ProvinceList({super.key});
+class ProvinceList extends StatelessWidget {
+  final List<ProvinceResponse> provinces;
+
+  const ProvinceList({super.key, required this.provinces});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final provinceState = ref.watch(provinceProvider);
-    final provinceList = provinceState.provinceList;
-
-    if (provinceList.isEmpty) {
+  Widget build(BuildContext context) {
+    if (provinces.isEmpty) {
       return Center(
         child: Text(
           'No province found',
@@ -23,16 +24,18 @@ class ProvinceList extends ConsumerWidget {
     return Column(
       children: [
         FilledButton(
-          onPressed: () => ref.read(provinceProvider.notifier).getProvinces(),
+          onPressed: () {
+            context.read<ProvinceBloc>().add(LoadProvincesEvent());
+          },
           child: Text('Refresh Data'),
         ),
         Expanded(
           child: ListView.separated(
             padding: EdgeInsets.all(16),
-            itemCount: provinceList.length,
+            itemCount: provinces.length,
             separatorBuilder: (context, index) => SizedBox(height: 16),
             itemBuilder: (context, index) =>
-                ProvinceItem(province: provinceList[index]),
+                ProvinceItem(province: provinces[index]),
           ),
         ),
       ],
